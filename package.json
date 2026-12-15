@@ -17,7 +17,13 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
+<<<<<<< HEAD
     "gh-pages": "^6.1.1",
     "vite": "^5.4.0"
   }
 }
+=======
+    "vite": "^5.4.0"
+  }
+}
+>>>>>>> bd4abaa781f7cc1194dec516bd35ce66cb2c2499
