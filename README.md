@@ -1,32 +1,81 @@
-# Student Registration & Management App (React)
+# Student Registration & Management App
 
-A responsive React app to register, view, search, edit and delete students, with form validation.
+A responsive React application for registering, viewing, searching, editing and deleting student records, with form validation and live statistics.
+
+**Live demo:** https://nuhla-23eng089.github.io/student-registration-app/
+
+Built as the Week 2 project of the Codomax Digital Solutions internship.
+
 
 ## Features
-- Registration form with validation (name, student ID, email, phone, course; duplicate ID check)
-- Student list with search (name, ID, email, course)
-- Edit and delete records
-- Sort (newest, oldest, name, ID) and filter by course
+
+**Core**
+- Registration form with validation: name, student ID, email, phone, course and year of study
+- Duplicate student ID detection
+- Student list showing all details, with initials avatars
+- Live search by name, ID, email or course
+- Edit and delete records, with a confirmation before deleting
+
+**Extras**
+- Sort by newest, oldest, name or student ID
+- Filter by course
 - Stats bar: total students, number of courses, largest course
-- Export all students to a CSV file
-- Year of study field, initials avatars, toast messages
-- Light and dark mode (remembered)
+- Export all records to CSV
+- Light and dark mode, remembered between visits
+- Toast messages for save, delete and export actions
 - Clear-all with confirmation
 - Data saved in the browser (localStorage)
-- Built with React components, props and state (Vite)
 
-## Run locally
+## Tech Stack
+
+- React 18 (components, props, state, hooks)
+- Vite
+- Plain CSS with custom properties for theming
+- Deployed on GitHub Pages
+
+## Run Locally
+
 ```bash
+git clone https://github.com/Nuhla-23ENG089/student-registration-app.git
+cd student-registration-app
 npm install
 npm run dev
 ```
-Open the URL shown in the terminal (usually http://localhost:5173).
 
-## Structure
-- `src/App.jsx` – state and logic (add, edit, delete, search)
-- `src/components/StudentForm.jsx` – form and validation
-- `src/components/StudentList.jsx` – displays students
-- `src/components/SearchBar.jsx` – search input
-- `src/components/Toolbar.jsx` – sort, filter, export, clear all
-- `src/components/Stats.jsx` – summary cards
-- `src/components/Toast.jsx` – feedback messages
+Open the address shown in the terminal (usually http://localhost:5173).
+
+## Deploy
+
+```bash
+npm run deploy
+```
+
+This builds the app and publishes the `dist` folder to the `gh-pages` branch.
+
+## Project Structure
+
+```
+src/
+├── App.jsx                  # State and logic: add, edit, delete, search, filter, sort
+├── App.css                  # Styles and light/dark theme variables
+├── main.jsx                 # Entry point
+└── components/
+    ├── StudentForm.jsx      # Registration/edit form and validation
+    ├── StudentList.jsx      # Student cards
+    ├── SearchBar.jsx        # Search input
+    ├── Toolbar.jsx          # Sort, filter, export, clear all
+    ├── Stats.jsx            # Summary cards
+    └── Toast.jsx            # Feedback messages
+```
+
+## Design Decisions
+
+- **State lifted to `App`:** one source of truth, passed to children as props, with callbacks for changes.
+- **Derived data:** the visible list is computed as search, then filter, then sort, so the original data is never modified.
+- **Keyed form:** the form remounts with a `key` when switching between add and edit, so fields always start with the right values.
+- **Theming with CSS variables:** switching themes only changes one attribute on the page.
+
+## Author
+
+**Nuhla**, Computer Engineering student
+GitHub: [Nuhla-23ENG089](https://github.com/Nuhla-23ENG089)
